@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 لعبة مذاكرة Odoo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/games.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🎮</span>
+                    <h1>لعبة مذاكرة Odoo</h1>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-badge" id="totalScore">
+                        <span class="stat-icon">🏆</span>
+                        <span class="stat-value">0</span>
+                    </div>
+                    <div class="stat-badge" id="streak">
+                        <span class="stat-icon">🔥</span>
+                        <span class="stat-value">0</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Screen -->
+            <section id="homeScreen" class="screen active">
+                <div class="welcome-section">
+                    <h2>مرحباً بك في لعبة مذاكرة Odoo! 🚀</h2>
+                    <p>اختر موضوعاً وابدأ اللعب لتثبيت المعلومات</p>
+                </div>
+
+                <!-- Spaced Repetition Reminders -->
+                <div id="reminders" class="reminders-section" style="display: none;">
+                    <h3>📅 مراجعات اليوم</h3>
+                    <div id="reminderList" class="reminder-list"></div>
+                </div>
+
+                <!-- Topic Selection -->
+                <div class="topics-section">
+                    <h3>📚 اختر الموضوع</h3>
+                    <div class="topics-grid" id="topicsGrid"></div>
+                </div>
+            </section>
+
+            <!-- Game Type Selection Screen -->
+            <section id="gameTypeScreen" class="screen">
+                <button class="back-btn" onclick="app.showHome()">→ رجوع</button>
+                <div class="game-type-header">
+                    <h2 id="selectedTopicTitle"></h2>
+                    <p>اختر نوع اللعبة</p>
+                </div>
+                <div class="game-types-grid" id="gameTypesGrid"></div>
+            </section>
+
+            <!-- Game Play Screen -->
+            <section id="gameScreen" class="screen">
+                <div class="game-header">
+                    <button class="back-btn" onclick="app.confirmExit()">✕ خروج</button>
+                    <div class="game-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <span class="progress-text" id="progressText">1 / 7</span>
+                    </div>
+                    <div class="game-score" id="gameScore">
+                        <span class="score-icon">⭐</span>
+                        <span class="score-value">0</span>
+                    </div>
+                </div>
+                <div class="game-content" id="gameContent"></div>
+            </section>
+
+            <!-- Results Screen -->
+            <section id="resultsScreen" class="screen">
+                <div class="results-container">
+                    <div class="results-header" id="resultsHeader"></div>
+                    <div class="results-stats" id="resultsStats"></div>
+                    <div class="results-details" id="resultsDetails"></div>
+                    <div class="results-actions">
+                        <button class="btn btn-primary" onclick="app.playAgain()">🔄 العب مرة أخرى</button>
+                        <button class="btn btn-secondary" onclick="app.showGameTypes()">🎮 لعبة مختلفة</button>
+                        <button class="btn btn-outline" onclick="app.showHome()">🏠 الرئيسية</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>تعلّم Odoo بطريقة ممتعة 🎯</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/content/module-structure.js"></script>
+    <script src="js/content/odoo-architecture.js"></script>
+    <script src="js/content/models-fields.js"></script>
+    <script src="js/content/views-xml.js"></script>
+    <script src="js/content/security-access.js"></script>
+    <script src="js/content/orm-api.js"></script>
+    <script src="js/game-engine.js"></script>
+    <script src="js/games/quiz.js"></script>
+    <script src="js/games/true-false.js"></script>
+    <script src="js/games/code-completion.js"></script>
+    <script src="js/games/debug-challenge.js"></script>
+    <script src="js/games/concept-matching.js"></script>
+    <script src="js/games/scenario.js"></script>
+    <script src="js/games/flashcards.js"></script>
+    <script src="js/games/final-boss.js"></script>
+    <script src="js/spaced-repetition.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
